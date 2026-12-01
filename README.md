@@ -50,6 +50,14 @@ The data is `data/Q2_mkt_data.csv`. The project started as a data-analytics scre
 
 ## Approach
 
+```mermaid
+flowchart LR
+    A["<b>1. Prepare</b><br/>300K send log<br/>+ cost assumptions"] --> B["<b>2. Clean</b><br/>one funnel flag per step<br/>from the last_step field"]
+    B --> C["<b>3. Transform</b><br/>24 cells: channel × age × coupon<br/>click rate, CPA, ROI"]
+    C --> D["<b>4. Model</b><br/>regression weights<br/>→ weighted score per cell"]
+    D --> E["<b>5. Decide</b><br/>drop negative ROI<br/>split the $60K by score"]
+```
+
 1. Build funnel flags per send (received, clicked, bounced, add-to-cart, purchased) and apply cost assumptions per channel and coupon.
 2. Aggregate to channel × age × coupon cells: click rate, conversion rate, CPC, CPA, ROI.
 3. Score each cell with a feature-weighted index (weights from a linear regression of ROI on the funnel metrics), zero out negative-ROI cells, normalise, allocate the budget and cap each audience pool.
