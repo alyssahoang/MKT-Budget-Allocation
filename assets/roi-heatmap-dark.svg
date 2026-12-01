@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img"><title>The best channel depends on the age group, and the 60+ age group loses money</title>
+<rect width="960" height="338" fill="#0d1117"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#efefef">The best channel depends on the age group, and the 60+ age group loses money</text>
+<text x="24" y="62" font-size="15" fill="#9c9c9c">ROI: profit for every $1 of total cost (message, coupon and production). Blue makes money, orange loses money</text>
+<text x="177.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">SMS, $2 coupon</text>
+<rect x="110" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.64"/>
+<text x="177.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.64</text>
+<rect x="110" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.29"/>
+<text x="177.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.23</text>
+<rect x="110" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.64"/>
+<text x="177.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.64</text>
+<rect x="110" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.43"/>
+<text x="177.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−0.60</text>
+<text x="313.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">SMS, $4 coupon</text>
+<rect x="246" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.56"/>
+<text x="313.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.54</text>
+<rect x="246" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.28"/>
+<text x="313.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.21</text>
+<rect x="246" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.65"/>
+<text x="313.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.65</text>
+<rect x="246" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.25"/>
+<text x="313.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−0.28</text>
+<text x="449.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">SMS, $6 coupon</text>
+<rect x="382" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.49"/>
+<text x="449.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.46</text>
+<rect x="382" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.30"/>
+<text x="449.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.24</text>
+<rect x="382" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.57"/>
+<text x="449.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.55</text>
+<rect x="382" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.65"/>
+<text x="449.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−1.00</text>
+<text x="593.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">Email, $2 coupon</text>
+<rect x="526" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.38"/>
+<text x="593.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.33</text>
+<rect x="526" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.64"/>
+<text x="593.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.64</text>
+<rect x="526" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.32"/>
+<text x="593.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.26</text>
+<rect x="526" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.65"/>
+<text x="593.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−1.00</text>
+<text x="729.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">Email, $4 coupon</text>
+<rect x="662" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.48"/>
+<text x="729.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.45</text>
+<rect x="662" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.49"/>
+<text x="729.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.47</text>
+<rect x="662" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.23"/>
+<text x="729.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.15</text>
+<rect x="662" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.41"/>
+<text x="729.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−0.56</text>
+<text x="865.0" y="114.0" font-size="14" text-anchor="middle" font-weight="400" fill="#9c9c9c">Email, $6 coupon</text>
+<rect x="798" y="126" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.26"/>
+<text x="865.0" y="155.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.19</text>
+<rect x="798" y="174" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.40"/>
+<text x="865.0" y="203.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.35</text>
+<rect x="798" y="222" width="134" height="46" rx="4" fill="#338ced" fill-opacity="0.40"/>
+<text x="865.0" y="251.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">0.36</text>
+<rect x="798" y="270" width="134" height="46" rx="4" fill="#e76624" fill-opacity="0.50"/>
+<text x="865.0" y="299.0" font-size="16" text-anchor="middle" font-weight="600" fill="#efefef">−0.74</text>
+<text x="96.0" y="114.0" font-size="14" text-anchor="end" font-weight="400" fill="#9c9c9c">Age group</text>
+<text x="96.0" y="155.0" font-size="15" text-anchor="end" font-weight="400" fill="#efefef">18–30</text>
+<text x="96.0" y="203.0" font-size="15" text-anchor="end" font-weight="400" fill="#efefef">31–45</text>
+<text x="96.0" y="251.0" font-size="15" text-anchor="end" font-weight="400" fill="#efefef">46–60</text>
+<text x="96.0" y="299.0" font-size="15" text-anchor="end" font-weight="400" fill="#efefef">60+</text>
+</svg>

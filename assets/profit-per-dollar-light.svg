@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 316" width="960" height="316" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img"><title>Every $1 of marketing would bring $1.58 of profit, up from $1.30</title>
+<rect width="960" height="316" fill="#ffffff"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#191919">Every $1 of marketing would bring $1.58 of profit, up from $1.30</text>
+<text x="24" y="62" font-size="15" fill="#666666">Profit for every $1 spent on messages and coupons, one month of data</text>
+<line x1="320.0" y1="90.0" x2="320.0" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="320.0" y="294.0" font-size="13" text-anchor="middle" font-weight="400" fill="#666666">$0.00</text>
+<line x1="452.5" y1="90.0" x2="452.5" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="452.5" y="294.0" font-size="13" text-anchor="middle" font-weight="400" fill="#666666">$0.50</text>
+<line x1="585.0" y1="90.0" x2="585.0" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="585.0" y="294.0" font-size="13" text-anchor="middle" font-weight="400" fill="#666666">$1.00</text>
+<line x1="717.5" y1="90.0" x2="717.5" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="717.5" y="294.0" font-size="13" text-anchor="middle" font-weight="400" fill="#666666">$1.50</text>
+<line x1="850.0" y1="90.0" x2="850.0" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="850.0" y="294.0" font-size="13" text-anchor="middle" font-weight="400" fill="#666666">$2.00</text>
+<text x="306.0" y="123.0" font-size="15" text-anchor="end" font-weight="400" fill="#666666">Current plan</text>
+<path d="M320,107.0 H659.7 Q663.7,107.0 663.7,111.0 V125.0 Q663.7,129.0 659.7,129.0 H320 Z" fill="#b8bec6"/>
+<text x="673.7" y="123.0" font-size="15" text-anchor="start" font-weight="400" fill="#666666" stroke="#ffffff" stroke-width="5" paint-order="stroke">$1.30</text>
+<text x="306.0" y="167.0" font-size="15" text-anchor="end" font-weight="400" fill="#666666">Current plan, without the 60+ age group</text>
+<path d="M320,151.0 H691.8 Q695.8,151.0 695.8,155.0 V169.0 Q695.8,173.0 691.8,173.0 H320 Z" fill="#b8bec6"/>
+<text x="705.8" y="167.0" font-size="15" text-anchor="start" font-weight="400" fill="#666666" stroke="#ffffff" stroke-width="5" paint-order="stroke">$1.42</text>
+<text x="306.0" y="211.0" font-size="15" text-anchor="end" font-weight="600" fill="#191919">New plan</text>
+<path d="M320,195.0 H734.7 Q738.7,195.0 738.7,199.0 V213.0 Q738.7,217.0 734.7,217.0 H320 Z" fill="#257de0"/>
+<text x="748.7" y="211.0" font-size="15" text-anchor="start" font-weight="600" fill="#191919" stroke="#ffffff" stroke-width="5" paint-order="stroke">$1.58</text>
+<text x="306.0" y="255.0" font-size="15" text-anchor="end" font-weight="600" fill="#191919">New plan, tested on other messages</text>
+<path d="M320,239.0 H729.7 Q733.7,239.0 733.7,243.0 V257.0 Q733.7,261.0 729.7,261.0 H320 Z" fill="#257de0"/>
+<line x1="706.3" y1="250.0" x2="766.5" y2="250.0" stroke="#191919" stroke-width="2"/>
+<line x1="706.3" y1="244.0" x2="706.3" y2="256.0" stroke="#191919" stroke-width="2"/>
+<line x1="766.5" y1="244.0" x2="766.5" y2="256.0" stroke="#191919" stroke-width="2"/>
+<text x="776.5" y="255.0" font-size="15" text-anchor="start" font-weight="600" fill="#191919" stroke="#ffffff" stroke-width="5" paint-order="stroke">$1.56</text>
+</svg>

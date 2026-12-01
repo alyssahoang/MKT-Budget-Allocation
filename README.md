@@ -1,37 +1,43 @@
 # Marketing Budget Allocation – Where should the next dollar go?
 
-> **Answer:** Stop sending to the 60+ audience, which lost money in every channel and coupon combination, and split the $60K in proportion to each remaining cell's ROI: 62% SMS, 38% email. At last period's returns that earns $1.61 of profit per marketing dollar, against $1.13 for the actual split. On held-out sends it earns $1.55.
+> [!IMPORTANT]
+> **Shift budget to SMS for the 46–60 age group, and pause campaigns to the 60+ age group.**
+> - **Current plan:** every $1 of marketing brings $1.30 of profit.
+> - **New plan:** every $1 brings $1.58. Tested on messages that were not used to build the plan, it brings $1.56.
+>
+> The figures come from one month of data. They are not a forecast for the full $60K.
 
-[Notebook](notebooks/mkt_budget_allocation.ipynb)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profit-per-dollar-dark.svg">
+  <img alt="Bar chart of profit for every $1 of marketing. Current plan 1.30, current plan without the 60+ age group 1.42, new plan 1.58, new plan tested on other messages 1.56 with a range of 1.46 to 1.69." src="assets/profit-per-dollar-light.svg">
+</picture>
 
-![ROI by channel, coupon and age range](assets/roi-heatmap.png)
+**[Analysis notebook](notebooks/mkt_budget_allocation.ipynb)**
 
 ## Goal
 
-Decide where next quarter's $60K online campaign budget should go. Which channel × coupon × audience combinations earned their cost back, and how should the money be re-split?
+The marketing team has $60K for next quarter. **Which age groups should be targeted, through which channel and with which coupon, to earn the most profit from each dollar?**
 
 ## Context
 
-A marketing team has a fixed quarterly budget and last quarter's send-level log: 300,000 sends in April 2019 (SMS 163K, email 136K), three coupon values ($2, $4, $6) and four age bands. Each send records the furthest funnel step it reached: received, clicked, saw review, added to cart, payment page, purchased. Only 1,862 sends ended in a purchase (0.62%).
+- **Data:** 300,000 messages sent from 1 April to 1 May 2019. Each went by SMS or email, with a $2, $4 or $6 coupon, to one of four age groups. 1,862 people bought something. The project started as a data-analytics screening exercise.
+- **In the data:** who got which message, how far they went, what they bought and what they paid.
+- **Worked out from the data:** the normal price is $40. In all but four orders, people paid exactly $40 minus their coupon.
+- **Assumed:** an SMS costs $0.05, an email costs $0.075, a product costs $18 to make, and the budget is $60K.
 
-The data is `data/Q2_mkt_data.csv`. The project started as a data-analytics screening exercise.
-
-**Costs are derived, not given.** The file has no cost columns, so the notebook builds them:
-
-- **Sending cost:** assumed at $0.05 per SMS and $0.075 per email.
-- **Coupon cost:** inferred from the order. A unit lists at $40, so the discount actually redeemed is $40 × units − order value paid.
-- **Production cost:** assumed at $18 per unit.
-
-Two measures follow. **ROI** is profit divided by marketing plus production cost, so "ROI 0.66" means $0.66 of profit for every $1 of total cost. It ranks the cells. **Profit per marketing dollar** divides by marketing cost alone, and it compares splits, because the $60K is a marketing budget. Different cost assumptions would shift both.
+| Term | What it means here |
+|---|---|
+| **Profit** | What the customer paid, minus the cost of making the product and sending the message |
+| **Marketing cost** | Sending the message, plus the coupon if it was used. The $60K pays for this |
+| **Profit for every $1 of marketing** | Profit divided by marketing cost. I use it to compare plans |
+| **ROI** | Profit divided by all costs (marketing and production). I use it to rank messages |
 
 ## Skills
 
-- **Data transformation:** turned one "furthest step reached" field into funnel flags per send
-- **Marketing analytics:** click rate, conversion rate, CPC, CPA and ROI by channel × age × coupon
-- **Cost and profit modelling:** profit = order value − production cost − marketing cost
-- **Budget allocation:** five ways to split $60K compared on profit per marketing dollar, with loss-making cells set to zero
-- **Model validation:** leave-one-out test that rejected a regression, a 500-run holdout, bootstrap intervals and a cost sensitivity check
-- **Decision communication:** a $60K split by channel, audience and line item
+- **Cost and profit modelling:** building profit from order data and testing the formula
+- **Marketing analytics:** comparing 24 types of message by channel, coupon and age
+- **Budget allocation:** comparing five ways to allocate a fixed budget
+- **Validation:** testing the plan on unused data and checking what could change the answer
 
 ## Tech Stack
 
@@ -43,40 +49,34 @@ Two measures follow. **ROI** is profit divided by marketing plus production cost
 
 ## Results
 
-- **The best cell is SMS to 18–30 with the $2 coupon, at ROI 0.66.** SMS to 46–60 at $2 (0.62) and $4 (0.57) and email to 31–45 at $2 (0.55) follow.
-- **The 60+ audience loses money in all six cells** (ROI −0.35 to −1.0). It took 5.5% of spend and returned a $1,267 loss: 8 purchases from 24,100 sends.
-- **Bigger coupons do not buy proportionally more profit.** Outside 60+, the $6 coupon has the lowest ROI in 5 of 6 channel and audience groups.
-- **The biggest shift is toward SMS for 46–60.** The 46–60 share of budget rises from 20% to 36%, and the SMS share from 47% to 62%.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/roi-heatmap-dark.svg">
+  <img alt="Table of profit for every $1 of total cost, for 24 types of message. All six for the 60+ age group lose money. SMS is strongest for the 18–30 and 46–60 age groups, and the $2 email for the 31–45 age group." src="assets/roi-heatmap-light.svg">
+</picture>
 
-### Proposed split of the $60K
+- **The 60+ age group loses money.** 24,100 messages led to 8 purchases and a $1,219 loss.
+- **The best channel depends on the age group.** SMS earns more in the 18–30 and 46–60 age groups, and email earns more in the 31–45 age group.
+- **A bigger coupon pays off only in some age groups.** Compared with a $2 coupon:
+  - SMS, 46–60 age group: a $4 coupon brings **$190 more** profit per 1,000 messages.
+  - Email, 31–45 age group: a $4 coupon brings **$82 less**.
+  - SMS, 18–30 age group: no clear difference.
 
-| Audience | Email | SMS | Total |
-|---|---|---|---|
-| 18–30 | 11.0% | 24.3% | 35.4% |
-| 31–45 | 19.4% | 9.3% | 28.6% |
-| 46–60 | 7.4% | 28.5% | 36.0% |
-| 60+ | 0% | 0% | 0% |
-| **Total** | **37.8%** | **62.2%** | **100%** |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/budget-moves-dark.svg">
+  <img alt="Share of the budget in the current and new plan. SMS to the 46–60 age group rises from 11% to 25%. SMS to the 31–45 age group falls from 16% to 9%. Both channels for the 60+ age group fall to zero." src="assets/budget-moves-light.svg">
+</picture>
 
-By coupon: $2 50%, $4 32%, $6 18%. Largest lines: SMS 18–30 $2 (12.5%), SMS 46–60 $2 (11.7%), SMS 46–60 $4 (10.8%), email 31–45 $2 (10.5%). Rows and totals may differ by 0.1 from rounding.
-
-### Before and after
-
-| Split of the marketing budget | Profit per marketing dollar |
-|---|---|
-| Actual split (baseline) | $1.13 |
-| Actual split, 60+ stopped | $1.24 |
-| **Proposed, in proportion to ROI** | **$1.61** |
-| **Proposed, on held-out sends** | **$1.55** (95% range $1.31 to $1.81) |
-
-Stopping 60+ is the easy win, but reweighting the remaining cells brings most of the gain. These are returns at last period's volume, **not a forecast for $60K**: see the limitations.
+- **Budget in the new plan, by channel:** SMS 56%, email 44%.
+- **By age group:** 18–30 35%, 31–45 29%, 46–60 36%, 60+ 0%.
 
 ## Recommendation
 
-- **Stop sending to 60+ now.** The finding holds under every cost assumption tested.
-- **Move budget to SMS for 18–30 and 46–60**, mostly at the $2 and $4 coupons, and keep email for 31–45 at $2.
-- **Make $6 the exception.** Keep it where it clearly pays, such as SMS to 46–60 (ROI 0.32).
-- **Scale SMS 46–60 in steps.** The split implies about six times as many sends at $2 and $4, far beyond anything in the data. Raise volume gradually and stop when ROI falls.
+| Age group | Recommended action | Business reason | Next step |
+|---|---|---|---|
+| **18–30** | Use SMS before email | SMS has the higher ROI at every coupon value | Start with the $2 coupon, since bigger ones make no clear difference |
+| **31–45** | Keep the $2 email | It has the group's best ROI, and bigger coupons earn less | Move its SMS budget to other age groups |
+| **46–60** | Send more SMS, with a $4 or $6 coupon | Both earn more per message than the $2 coupon | Increase step by step, and stop when profit per message falls |
+| **60+** | Pause | Every 1,000 messages lose about $51 | Try again only with a new offer or a cheaper channel |
 
 ---
 
@@ -84,70 +84,116 @@ Stopping 60+ is the easy win, but reweighting the remaining cells brings most of
 
 ```mermaid
 flowchart LR
-    A["<b>1. Frame</b><br/>where does a marketing<br/>dollar earn the most?"] --> B["<b>2. Analyse</b><br/>rebuild costs, compare<br/>24 cells on ROI"]
-    B --> C["<b>3. Pivot</b><br/>the regression fails,<br/>the simple rule holds"]
-    C --> D["<b>4. Choose</b><br/>weigh five ways<br/>to split the money"]
-    D --> E["<b>5. Stress-test</b><br/>holdout, intervals,<br/>costs, audience size"]
+    A["<b>300,000</b><br/>messages"] --> B["Leave out<br/><b>4 bulk orders</b>"]
+    B --> D["Compare <b>24</b><br/>types of message"]
+    D --> E["Compare <b>5</b> ways<br/>to allocate the budget"]
+    E --> F["<b>New plan</b>"]
+    H[("Unused<br/>messages")] -.->|test| F
 ```
 
-### 1. Frame the problem
+### 1. Business understanding
 
-"Where should the budget go?" needs a unit that different campaigns share. I broke the log into 24 cells (2 channels × 4 age bands × 3 coupons), because a team can fund or stop each cell separately. Each cell is judged on profit, not clicks, because a cell can attract clicks and still lose money.
+- A marketing team can turn each type of message on or off: for example, *SMS with a $2 coupon to the 18–30 age group*. There are 24 types.
+- **Question:** which types earn more than they cost?
 
-### 2. Analyse
+**Decision: compare profit, not clicks**
+- **Why:** a message can get many clicks and still lose money.
+- **Trade-off:** only 6 in 1,000 messages lead to a purchase, so results for small segments are less certain.
 
-The log has no costs, so I rebuilt them from the order data and stated assumptions. ROI per cell then showed two patterns: 60+ loses money everywhere, and the best channel depends on age. Email leads for 31–45, and SMS leads for 18–30 and 46–60. Comparing channels alone would have hidden the second pattern.
+### 2. Data understanding
 
-### 3. Pivot
+- Looked for missing and repeated rows. There are none.
+- Checked whether some age groups got more of one channel or coupon. They did not, so the messages look randomly assigned and can be compared fairly.
+- Found four orders of 30 to 100 products. Every other order has 1 to 3.
 
-The analysis changed direction three times.
+**Decision: leave out the four bulk orders**
+- **Why:** four orders out of 1,862 bring 12% of the profit and change which message ranks first.
+- **Trade-off:** if bulk buyers are normal customers, the profit is too low here. With them, the figures are $1.47 for the current plan and $1.80 for the new one.
 
-- **The weighted index was circular.** The first version scored cells with a regression of ROI on the funnel metrics, but ROI was one of its own inputs. It received a weight of 0.99999, so the index was ROI under another name.
-- **The corrected regression failed.** With ROI removed, it fits the 24 cells almost perfectly (R² 0.98) but predicts an unseen cell worse than the average would (leave-one-out R² −0.09). It has nine inputs for 24 rows, and two of those inputs correlate at 0.97. I rejected it.
-- **The first baseline was too easy to beat.** An even split over 24 cells gives 25% of the money to 60+, which actually received 5.5%. I replaced it with the actual split, which makes the improvement smaller and real. I also replaced total-cost ROI with profit per marketing dollar for comparing splits, because the $60K is a marketing budget.
+### 3. Cost and profit modelling
 
-### 4. Choose a solution, and what each option costs
+- Added up what each message cost and what it brought in.
+- Calculated the profit of all 24 types.
 
-| Option | Profit per marketing $ | Why use it | Trade-off |
-|---|---|---|---|
-| Actual split, 60+ stopped | $1.24 | Least disruptive, no model | Leaves most of the gain unused |
-| Regression score | $1.51 | Uses every funnel metric | Fails on unseen cells, hard to explain, and earns less than the simple rule |
-| **In proportion to ROI (chosen)** | **$1.61** | One rule a marketer can check by hand, spread over 18 cells | SMS 46–60 grows about 6× |
-| In proportion to profit per marketing $ | $1.82 | Higher at past returns | Grows one cell 8×, so it leans harder on constant returns |
-| Everything in the best cell | $3.00 | Highest at past returns | Grows one cell 25×, with no diversification |
+**Decision: use profit for every $1 of marketing to compare plans**
+- **Why:** the $60K pays for marketing only. ROI also counts production, so it would not show what the $60K brings.
+- **Trade-off:** the reader has to follow two measures.
 
-The options form a ladder: the more a split concentrates, the better it looks at past returns and the further it moves from volumes anyone has observed. I chose the ROI split as a middle rung. It captures a clear gain without betting the budget on a few cells.
+### 4. Allocation modelling
 
-### 5. Stress-test
+I compared five ways to allocate the budget with the current plan, which brings $1.30.
 
-- **Holdout:** I set the split on half the sends and scored it on the other half, 500 times. It beat both the actual split and the 60+ stop in all 500.
-- **Uncertainty:** bootstrap intervals put 14 cells clearly above zero. Four are unclear (email 18–30 $6, email 46–60 $4, SMS 31–45 $4 and $6), and they receive 3.7% of the budget. Two 60+ cells had no purchases, so a bootstrap cannot test them.
-- **Cost assumptions:** moving sending and production costs by ±20% never changes the best cell or the 60+ verdict. The SMS share moves between 58% and 72%, and up to six cells outside 60+ turn negative when costs rise.
-- **Audience size:** the split implies 228K, 186K and 200K sends for 18–30, 31–45 and 46–60, inside the assumed pools of 300K, 350K and 500K.
+| Way to allocate the budget | Profit for every $1 of marketing | How much the fastest-growing message type would grow |
+|---|---|---|
+| Current plan, without the 60+ age group | $1.42 | no growth |
+| Let a regression model decide | $1.57 | 1.9 times |
+| **Higher ROI gets more budget (chosen)** | **$1.58** | **1.8 times** |
+| Higher profit for every $1 of marketing gets more budget | $1.73 | 2.3 times |
+| Everything on the single best message | $2.56 | 20 times |
 
-### Limitations
+**Decision: allocate budget in proportion to ROI**
+- **Why:** it earns as much as the model, and anyone can check it with a calculator. The last two rows look better, but they rely on sending far more of a few messages than anyone has tried.
+- **Trade-off:** the budget is spread over 18 types. Email to the 31–45 age group is strong, yet its share falls from 24% to 20%.
 
-- **Constant returns are assumed.** The log holds $27,948 of marketing spend and the budget is $60K. Extra sends usually earn less, so expect less than $1.55 at full volume.
-- **The holdout is not a future test.** Both halves come from the same month, so it checks stability, not next quarter.
-- **The data is observational.** Audiences were not randomly assigned to channels or coupons, so the differences may not be causal.
-- **Two funnel rates need care.** Click rate and viewability divide by sends whose *last* step was "received", not by all sends delivered. They feed only the rejected regression. ROI and the split do not use them.
-- **Pool sizes are assumptions** and do not appear in the data.
+### 5. Evaluation
 
-With spend history at several volumes, the next step is a response curve per cell, optimised under the budget.
+- **Does the plan work on new messages? Yes.** I built it on half of the messages and tested it on the other half, 500 times. It beat the current plan every time, usually with $1.56 (from $1.46 to $1.69).
+- **Are we sure which messages are profitable? Mostly.** 17 of the 24 clearly do. One message in the plan is uncertain (email to the 46–60 age group, $4 coupon), and it gets 2.1% of the budget.
+- **Does the 60+ age group really lose money? Yes.** The loss per 1,000 messages is between $42 and $59.
+- **What if my cost assumptions are wrong? Little changes.** With costs 20% higher or lower, SMS gets 54% to 61% of the budget, and the 60+ age group still loses money.
+- **Can we send that many messages? Mostly.** The 18–30 and 31–45 age groups would get fewer than they do now. The 46–60 age group would get 1.2 times as many.
+
+### 6. What changed my mind
+
+- **My first score proved nothing.** I used a model to decide which measures predict ROI, but I had included ROI itself, so it only repeated ROI.
+- **My first comparison was too easy to beat.** I compared the plan with an equal split, which gives 25% to the 60+ age group. It really got 5.5%, so I now compare with what was actually spent.
+- **My profit formula was wrong.** The price paid already had the coupon taken off, and I took it off again. Bigger coupons looked worse than they are.
+
+### 7. Limitations
+
+> [!WARNING]
+> **One month is not a quarter.** The data covers $27,918 of spending. Sending more usually brings less per message, so expect a smaller gain at $60K.
+
+- **Everyone got a message.** The data can show which message works better, but not what would have happened with no message.
+- **The messages look randomly assigned,** but nothing in the data confirms it.
+- **The test uses the same month.** It shows the plan is stable, not that it will work next quarter.
+- **The costs are assumptions.** Real costs would change the figures.
+
+### Corrections
+
+Earlier versions of this page had four errors. All are fixed.
+
+- **The coupon was subtracted twice.** Total profit was shown as $31,486 instead of $41,022 (with all orders). The notebook now checks the formula.
+- **Two columns had each other's name** ("bounced" and "saw review"), which gave the model wrong inputs.
+- **The model was reported as a failure.** With correct data, it predicts well (R² 0.85, not −0.09). I still don't use it, because the simple rule earns as much, and four bulk orders are enough to break it (R² 0.13).
+- **One month was compared with a three-month budget,** which made the growth look three times larger.
 
 ## Run it
+
+<details>
+<summary>Show the commands</summary>
 
 ```bash
 pip install -r requirements.txt
 jupyter lab notebooks/mkt_budget_allocation.ipynb
+
+python scripts/make_charts.py   # recompute the main figures and redraw the charts
 ```
 
+</details>
+
 ## Structure
+
+<details>
+<summary>Show the folders</summary>
 
 ```text
 MKT-Budget-Allocation/
 ├── notebooks/mkt_budget_allocation.ipynb
+├── scripts/make_charts.py
 ├── data/Q2_mkt_data.csv
 ├── assets/
 └── requirements.txt
 ```
+
+</details>
