@@ -93,12 +93,10 @@ flowchart LR
 
 ### 1. Business understanding
 
+**Goal:** decide how to allocate $60K across channels, coupons and age groups so that each dollar earns the most profit.
+
 - A marketing team can turn each type of message on or off: for example, *SMS with a $2 coupon to the 18–30 age group*. There are 24 types.
 - **Question:** which types earn more than they cost?
-
-**Decision: compare profit, not clicks**
-- **Why:** a message can get many clicks and still lose money.
-- **Trade-off:** only 6 in 1,000 messages lead to a purchase, so results for small segments are less certain.
 
 ### 2. Data understanding
 
@@ -106,18 +104,10 @@ flowchart LR
 - Checked whether some age groups got more of one channel or coupon. They did not, so the messages look randomly assigned and can be compared fairly.
 - Found four orders of 30 to 100 products. Every other order has 1 to 3.
 
-**Decision: leave out the four bulk orders**
-- **Why:** four orders out of 1,862 bring 12% of the profit and change which message ranks first.
-- **Trade-off:** if bulk buyers are normal customers, the profit is too low here. With them, the figures are $1.47 for the current plan and $1.80 for the new one.
-
 ### 3. Cost and profit modelling
 
 - Added up what each message cost and what it brought in.
 - Calculated the profit of all 24 types.
-
-**Decision: use profit for every $1 of marketing to compare plans**
-- **Why:** the $60K pays for marketing only. ROI also counts production, so it would not show what the $60K brings.
-- **Trade-off:** the reader has to follow two measures.
 
 ### 4. Allocation modelling
 
@@ -131,10 +121,6 @@ I compared five ways to allocate the budget with the current plan, which brings 
 | Higher profit for every $1 of marketing gets more budget | $1.73 | 2.3 times |
 | Everything on the single best message | $2.56 | 20 times |
 
-**Decision: allocate budget in proportion to ROI**
-- **Why:** it earns as much as the model, and anyone can check it with a calculator. The last two rows look better, but they rely on sending far more of a few messages than anyone has tried.
-- **Trade-off:** the budget is spread over 18 types. Email to the 31–45 age group is strong, yet its share falls from 24% to 20%.
-
 ### 5. Evaluation
 
 - **Does the plan work on new messages? Yes.** I built it on half of the messages and tested it on the other half, 500 times. It beat the current plan every time, usually with $1.56 (from $1.46 to $1.69).
@@ -143,13 +129,22 @@ I compared five ways to allocate the budget with the current plan, which brings 
 - **What if my cost assumptions are wrong? Little changes.** With costs 20% higher or lower, SMS gets 54% to 61% of the budget, and the 60+ age group still loses money.
 - **Can we send that many messages? Mostly.** The 18–30 and 31–45 age groups would get fewer than they do now. The 46–60 age group would get 1.2 times as many.
 
-### 6. What changed my mind
+### 6. Key decisions and trade-offs
+
+| Stage | Decision | Why | Trade-off |
+|---|---|---|---|
+| Business understanding | **Compare profit, not clicks** | A message can get many clicks and still lose money. | Only 6 in 1,000 messages lead to a purchase, so results for small segments are less certain. |
+| Data understanding | **Leave out the four bulk orders** | Four orders out of 1,862 bring 12% of the profit and change which message ranks first. | If bulk buyers are normal customers, the profit is too low here. With them, the figures are $1.47 for the current plan and $1.80 for the new one. |
+| Cost and profit modelling | **Use profit for every $1 of marketing to compare plans** | The $60K pays for marketing only. ROI also counts production, so it would not show what the $60K brings. | The reader has to follow two measures. |
+| Allocation modelling | **Allocate budget in proportion to ROI** | It earns as much as the model, and anyone can check it with a calculator. The two options with a higher profit rely on sending far more of a few messages than anyone has tried. | The budget is spread over 18 types. Email to the 31–45 age group is strong, yet its share falls from 24% to 20%. |
+
+### 7. What changed my mind
 
 - **My first score proved nothing.** I used a model to decide which measures predict ROI, but I had included ROI itself, so it only repeated ROI.
 - **My first comparison was too easy to beat.** I compared the plan with an equal split, which gives 25% to the 60+ age group. It really got 5.5%, so I now compare with what was actually spent.
 - **My profit formula was wrong.** The price paid already had the coupon taken off, and I took it off again. Bigger coupons looked worse than they are.
 
-### 7. Limitations
+### 8. Limitations
 
 > [!WARNING]
 > **One month is not a quarter.** The data covers $27,918 of spending. Sending more usually brings less per message, so expect a smaller gain at $60K.
